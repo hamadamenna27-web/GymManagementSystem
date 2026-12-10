@@ -6,339 +6,342 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
+#region GymManagementSystem
 
-#nullable disable
 
-namespace GymManagementSystem.Migrations
-{
-    [DbContext(typeof(GymDbContextext))]
-    partial class GymDbContextextModelSnapshot : ModelSnapshot
-    {
-        protected override void BuildModel(ModelBuilder modelBuilder)
-        {
-#pragma warning disable 612, 618
-            modelBuilder
-                .HasAnnotation("ProductVersion", "9.0.0")
-                .HasAnnotation("Relational:MaxIdentifierLength", 128);
+//#nullable disable
 
-            SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+//namespace GymManagementSystem.Migrations
+//{
+//    [DbContext(typeof(GymDbContextext))]
+//    partial class GymDbContextextModelSnapshot : ModelSnapshot
+//    {
+//        protected override void BuildModel(ModelBuilder modelBuilder)
+//        {
+//#pragma warning disable 612, 618
+//            modelBuilder
+//                .HasAnnotation("ProductVersion", "9.0.0")
+//                .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
-            modelBuilder.Entity("GymManagementSystem.Entities.Enums.Member", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+//            SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+//            modelBuilder.Entity("GymManagementSystem.Entities.Enums.Member", b =>
+//                {
+//                    b.Property<int>("Id")
+//                        .ValueGeneratedOnAdd()
+//                        .HasColumnType("int");
 
-                    b.Property<DateTime>("CreatedAt")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("datetime2")
-                        .HasColumnName("JoinedDate")
-                        .HasDefaultValueSql("GETDATE()");
+//                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<DateTime>("DateofBirth")
-                        .HasColumnType("datetime2");
+//                    b.Property<DateTime>("CreatedAt")
+//                        .ValueGeneratedOnAdd()
+//                        .HasColumnType("datetime2")
+//                        .HasColumnName("JoinedDate")
+//                        .HasDefaultValueSql("GETDATE()");
 
-                    b.Property<string>("Email")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(450)");
+//                    b.Property<DateTime>("DateofBirth")
+//                        .HasColumnType("datetime2");
 
-                    b.Property<int>("Gender")
-                        .HasColumnType("int");
+//                    b.Property<string>("Email")
+//                        .IsRequired()
+//                        .HasColumnType("nvarchar(450)");
 
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("varchar");
+//                    b.Property<int>("Gender")
+//                        .HasColumnType("int");
 
-                    b.Property<string>("Phone")
-                        .IsRequired()
-                        .HasMaxLength(11)
-                        .HasColumnType("varchar");
+//                    b.Property<string>("Name")
+//                        .IsRequired()
+//                        .HasMaxLength(50)
+//                        .HasColumnType("varchar");
 
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("datetime2");
+//                    b.Property<string>("Phone")
+//                        .IsRequired()
+//                        .HasMaxLength(11)
+//                        .HasColumnType("varchar");
 
-                    b.Property<string>("photo")
-                        .HasColumnType("nvarchar(max)");
+//                    b.Property<DateTime?>("UpdatedAt")
+//                        .HasColumnType("datetime2");
 
-                    b.ComplexProperty<Dictionary<string, object>>("Address", "GymManagementSystem.Entities.Enums.Member.Address#Address", b1 =>
-                        {
-                            b1.IsRequired();
+//                    b.Property<string>("photo")
+//                        .HasColumnType("nvarchar(max)");
 
-                            b1.Property<int>("BulidingNumber")
-                                .HasColumnType("int");
+//                    b.ComplexProperty<Dictionary<string, object>>("Address", "GymManagementSystem.Entities.Enums.Member.Address#Address", b1 =>
+//                        {
+//                            b1.IsRequired();
 
-                            b1.Property<string>("City")
-                                .IsRequired()
-                                .HasColumnType("nvarchar(max)");
+//                            b1.Property<int>("BulidingNumber")
+//                                .HasColumnType("int");
 
-                            b1.Property<string>("Country")
-                                .IsRequired()
-                                .HasColumnType("nvarchar(max)");
-                        });
+//                            b1.Property<string>("City")
+//                                .IsRequired()
+//                                .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("Id");
+//                            b1.Property<string>("Country")
+//                                .IsRequired()
+//                                .HasColumnType("nvarchar(max)");
+//                        });
 
-                    b.HasIndex("Email")
-                        .IsUnique();
+//                    b.HasKey("Id");
 
-                    b.HasIndex("Phone")
-                        .IsUnique();
+//                    b.HasIndex("Email")
+//                        .IsUnique();
 
-                    b.ToTable("Members", t =>
-                        {
-                            t.HasCheckConstraint("Email_FormatCheck", "Email like '_@_%._%'");
+//                    b.HasIndex("Phone")
+//                        .IsUnique();
 
-                            t.HasCheckConstraint("Phone_FormatCheck", "len(Phone) =11 AND (Phone like'010%' or Phone like'011%' or Phone like'012%')");
-                        });
-                });
+//                    b.ToTable("Members", t =>
+//                        {
+//                            t.HasCheckConstraint("Email_FormatCheck", "Email like '_@_%._%'");
 
-            modelBuilder.Entity("GymManagementSystem.Entities.Enums.MemberShip", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+//                            t.HasCheckConstraint("Phone_FormatCheck", "len(Phone) =11 AND (Phone like'010%' or Phone like'011%' or Phone like'012%')");
+//                        });
+//                });
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+//            modelBuilder.Entity("GymManagementSystem.Entities.Enums.MemberShip", b =>
+//                {
+//                    b.Property<int>("Id")
+//                        .ValueGeneratedOnAdd()
+//                        .HasColumnType("int");
 
-                    b.Property<DateTime>("CreatedAt")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("datetime2")
-                        .HasDefaultValueSql("GETDATE()");
+//                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<DateTime>("EndDate")
-                        .HasColumnType("datetime2");
+//                    b.Property<DateTime>("CreatedAt")
+//                        .ValueGeneratedOnAdd()
+//                        .HasColumnType("datetime2")
+//                        .HasDefaultValueSql("GETDATE()");
 
-                    b.Property<int>("MemberId")
-                        .HasColumnType("int");
+//                    b.Property<DateTime>("EndDate")
+//                        .HasColumnType("datetime2");
 
-                    b.Property<int>("PlanId")
-                        .HasColumnType("int");
+//                    b.Property<int>("MemberId")
+//                        .HasColumnType("int");
 
-                    b.Property<DateTime>("StartDate")
-                        .HasColumnType("datetime2");
+//                    b.Property<int>("PlanId")
+//                        .HasColumnType("int");
 
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("datetime2");
+//                    b.Property<DateTime>("StartDate")
+//                        .HasColumnType("datetime2");
 
-                    b.HasKey("Id");
+//                    b.Property<DateTime?>("UpdatedAt")
+//                        .HasColumnType("datetime2");
 
-                    b.HasIndex("MemberId");
+//                    b.HasKey("Id");
 
-                    b.HasIndex("PlanId");
+//                    b.HasIndex("MemberId");
 
-                    b.ToTable("MemberShips");
-                });
+//                    b.HasIndex("PlanId");
 
-            modelBuilder.Entity("GymManagementSystem.Entities.Enums.Plan", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+//                    b.ToTable("MemberShips");
+//                });
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+//            modelBuilder.Entity("GymManagementSystem.Entities.Enums.Plan", b =>
+//                {
+//                    b.Property<int>("Id")
+//                        .ValueGeneratedOnAdd()
+//                        .HasColumnType("int");
 
-                    b.Property<DateTime>("CreatedAt")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("datetime2")
-                        .HasDefaultValueSql("GETDATE()");
+//                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Description")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+//                    b.Property<DateTime>("CreatedAt")
+//                        .ValueGeneratedOnAdd()
+//                        .HasColumnType("datetime2")
+//                        .HasDefaultValueSql("GETDATE()");
 
-                    b.Property<int>("DurationDays")
-                        .HasColumnType("int");
+//                    b.Property<string>("Description")
+//                        .IsRequired()
+//                        .HasColumnType("nvarchar(max)");
 
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("bit");
+//                    b.Property<int>("DurationDays")
+//                        .HasColumnType("int");
 
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+//                    b.Property<bool>("IsActive")
+//                        .HasColumnType("bit");
 
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("datetime2");
+//                    b.Property<string>("Name")
+//                        .IsRequired()
+//                        .HasColumnType("nvarchar(max)");
 
-                    b.Property<decimal>("price")
-                        .HasColumnType("decimal(18,2)");
+//                    b.Property<DateTime?>("UpdatedAt")
+//                        .HasColumnType("datetime2");
 
-                    b.HasKey("Id");
+//                    b.Property<decimal>("price")
+//                        .HasColumnType("decimal(18,2)");
 
-                    b.ToTable("Plans", t =>
-                        {
-                            t.HasCheckConstraint("DurationBays_Check", "DurationDays between 1 AND 365");
-                        });
-                });
+//                    b.HasKey("Id");
 
-            modelBuilder.Entity("GymManagementSystem.Entities.Enums.Session", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+//                    b.ToTable("Plans", t =>
+//                        {
+//                            t.HasCheckConstraint("DurationBays_Check", "DurationDays between 1 AND 365");
+//                        });
+//                });
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+//            modelBuilder.Entity("GymManagementSystem.Entities.Enums.Session", b =>
+//                {
+//                    b.Property<int>("Id")
+//                        .ValueGeneratedOnAdd()
+//                        .HasColumnType("int");
 
-                    b.Property<int>("Capacity")
-                        .HasColumnType("int");
+//                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<DateTime>("CreatedAt")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("datetime2")
-                        .HasDefaultValueSql("GETDATE()");
+//                    b.Property<int>("Capacity")
+//                        .HasColumnType("int");
 
-                    b.Property<string>("Description")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+//                    b.Property<DateTime>("CreatedAt")
+//                        .ValueGeneratedOnAdd()
+//                        .HasColumnType("datetime2")
+//                        .HasDefaultValueSql("GETDATE()");
 
-                    b.Property<DateTime>("EndDate")
-                        .HasColumnType("datetime2");
+//                    b.Property<string>("Description")
+//                        .IsRequired()
+//                        .HasColumnType("nvarchar(max)");
 
-                    b.Property<DateTime>("StartDate")
-                        .HasColumnType("datetime2");
+//                    b.Property<DateTime>("EndDate")
+//                        .HasColumnType("datetime2");
 
-                    b.Property<int>("TrainerId")
-                        .HasColumnType("int");
+//                    b.Property<DateTime>("StartDate")
+//                        .HasColumnType("datetime2");
 
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("datetime2");
+//                    b.Property<int>("TrainerId")
+//                        .HasColumnType("int");
 
-                    b.HasKey("Id");
+//                    b.Property<DateTime?>("UpdatedAt")
+//                        .HasColumnType("datetime2");
 
-                    b.HasIndex("TrainerId");
+//                    b.HasKey("Id");
 
-                    b.ToTable("Sessions", t =>
-                        {
-                            t.HasCheckConstraint("Session_CapacityConstraint", "Capacity BETWEEN 1 AND 25");
+//                    b.HasIndex("TrainerId");
 
-                            t.HasCheckConstraint("Session_StartEnd", "EndDate > StartDate");
-                        });
-                });
+//                    b.ToTable("Sessions", t =>
+//                        {
+//                            t.HasCheckConstraint("Session_CapacityConstraint", "Capacity BETWEEN 1 AND 25");
 
-            modelBuilder.Entity("GymManagementSystem.Entities.Enums.Trainer", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+//                            t.HasCheckConstraint("Session_StartEnd", "EndDate > StartDate");
+//                        });
+//                });
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+//            modelBuilder.Entity("GymManagementSystem.Entities.Enums.Trainer", b =>
+//                {
+//                    b.Property<int>("Id")
+//                        .ValueGeneratedOnAdd()
+//                        .HasColumnType("int");
 
-                    b.Property<DateTime>("CreatedAt")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("datetime2")
-                        .HasColumnName("HieredDate")
-                        .HasDefaultValueSql("GETDATE()");
+//                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<DateTime>("DateofBirth")
-                        .HasColumnType("datetime2");
+//                    b.Property<DateTime>("CreatedAt")
+//                        .ValueGeneratedOnAdd()
+//                        .HasColumnType("datetime2")
+//                        .HasColumnName("HieredDate")
+//                        .HasDefaultValueSql("GETDATE()");
 
-                    b.Property<string>("Email")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(450)");
+//                    b.Property<DateTime>("DateofBirth")
+//                        .HasColumnType("datetime2");
 
-                    b.Property<int>("Gender")
-                        .HasColumnType("int");
+//                    b.Property<string>("Email")
+//                        .IsRequired()
+//                        .HasColumnType("nvarchar(450)");
 
-                    b.Property<DateTime>("HireDate")
-                        .HasColumnType("datetime2");
+//                    b.Property<int>("Gender")
+//                        .HasColumnType("int");
 
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("varchar");
+//                    b.Property<DateTime>("HireDate")
+//                        .HasColumnType("datetime2");
 
-                    b.Property<string>("Phone")
-                        .IsRequired()
-                        .HasMaxLength(11)
-                        .HasColumnType("varchar");
+//                    b.Property<string>("Name")
+//                        .IsRequired()
+//                        .HasMaxLength(50)
+//                        .HasColumnType("varchar");
 
-                    b.Property<int>("Specilaties")
-                        .HasColumnType("int");
+//                    b.Property<string>("Phone")
+//                        .IsRequired()
+//                        .HasMaxLength(11)
+//                        .HasColumnType("varchar");
 
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("datetime2");
+//                    b.Property<int>("Specilaties")
+//                        .HasColumnType("int");
 
-                    b.ComplexProperty<Dictionary<string, object>>("Address", "GymManagementSystem.Entities.Enums.Trainer.Address#Address", b1 =>
-                        {
-                            b1.IsRequired();
+//                    b.Property<DateTime?>("UpdatedAt")
+//                        .HasColumnType("datetime2");
 
-                            b1.Property<int>("BulidingNumber")
-                                .HasColumnType("int");
+//                    b.ComplexProperty<Dictionary<string, object>>("Address", "GymManagementSystem.Entities.Enums.Trainer.Address#Address", b1 =>
+//                        {
+//                            b1.IsRequired();
 
-                            b1.Property<string>("City")
-                                .IsRequired()
-                                .HasColumnType("nvarchar(max)");
+//                            b1.Property<int>("BulidingNumber")
+//                                .HasColumnType("int");
 
-                            b1.Property<string>("Country")
-                                .IsRequired()
-                                .HasColumnType("nvarchar(max)");
-                        });
+//                            b1.Property<string>("City")
+//                                .IsRequired()
+//                                .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("Id");
+//                            b1.Property<string>("Country")
+//                                .IsRequired()
+//                                .HasColumnType("nvarchar(max)");
+//                        });
 
-                    b.HasIndex("Email")
-                        .IsUnique();
+//                    b.HasKey("Id");
 
-                    b.HasIndex("Phone")
-                        .IsUnique();
+//                    b.HasIndex("Email")
+//                        .IsUnique();
 
-                    b.ToTable("Trainers", t =>
-                        {
-                            t.HasCheckConstraint("Email_FormatCheck", "Email like '_@_%._%'")
-                                .HasName("Email_FormatCheck1");
+//                    b.HasIndex("Phone")
+//                        .IsUnique();
 
-                            t.HasCheckConstraint("Phone_FormatCheck", "len(Phone) =11 AND (Phone like'010%' or Phone like'011%' or Phone like'012%')")
-                                .HasName("Phone_FormatCheck1");
-                        });
-                });
+//                    b.ToTable("Trainers", t =>
+//                        {
+//                            t.HasCheckConstraint("Email_FormatCheck", "Email like '_@_%._%'")
+//                                .HasName("Email_FormatCheck1");
 
-            modelBuilder.Entity("GymManagementSystem.Entities.Enums.MemberShip", b =>
-                {
-                    b.HasOne("GymManagementSystem.Entities.Enums.Member", "Member")
-                        .WithMany("MemberShipSubscriptions")
-                        .HasForeignKey("MemberId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+//                            t.HasCheckConstraint("Phone_FormatCheck", "len(Phone) =11 AND (Phone like'010%' or Phone like'011%' or Phone like'012%')")
+//                                .HasName("Phone_FormatCheck1");
+//                        });
+//                });
 
-                    b.HasOne("GymManagementSystem.Entities.Enums.Plan", "Plan")
-                        .WithMany("PlanSubscription")
-                        .HasForeignKey("PlanId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+//            modelBuilder.Entity("GymManagementSystem.Entities.Enums.MemberShip", b =>
+//                {
+//                    b.HasOne("GymManagementSystem.Entities.Enums.Member", "Member")
+//                        .WithMany("MemberShipSubscriptions")
+//                        .HasForeignKey("MemberId")
+//                        .OnDelete(DeleteBehavior.Restrict)
+//                        .IsRequired();
 
-                    b.Navigation("Member");
+//                    b.HasOne("GymManagementSystem.Entities.Enums.Plan", "Plan")
+//                        .WithMany("PlanSubscription")
+//                        .HasForeignKey("PlanId")
+//                        .OnDelete(DeleteBehavior.Restrict)
+//                        .IsRequired();
 
-                    b.Navigation("Plan");
-                });
+//                    b.Navigation("Member");
 
-            modelBuilder.Entity("GymManagementSystem.Entities.Enums.Session", b =>
-                {
-                    b.HasOne("GymManagementSystem.Entities.Enums.Trainer", "Trainer")
-                        .WithMany("Sessions")
-                        .HasForeignKey("TrainerId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+//                    b.Navigation("Plan");
+//                });
 
-                    b.Navigation("Trainer");
-                });
+//            modelBuilder.Entity("GymManagementSystem.Entities.Enums.Session", b =>
+//                {
+//                    b.HasOne("GymManagementSystem.Entities.Enums.Trainer", "Trainer")
+//                        .WithMany("Sessions")
+//                        .HasForeignKey("TrainerId")
+//                        .OnDelete(DeleteBehavior.Restrict)
+//                        .IsRequired();
 
-            modelBuilder.Entity("GymManagementSystem.Entities.Enums.Member", b =>
-                {
-                    b.Navigation("MemberShipSubscriptions");
-                });
+//                    b.Navigation("Trainer");
+//                });
 
-            modelBuilder.Entity("GymManagementSystem.Entities.Enums.Plan", b =>
-                {
-                    b.Navigation("PlanSubscription");
-                });
+//            modelBuilder.Entity("GymManagementSystem.Entities.Enums.Member", b =>
+//                {
+//                    b.Navigation("MemberShipSubscriptions");
+//                });
 
-            modelBuilder.Entity("GymManagementSystem.Entities.Enums.Trainer", b =>
-                {
-                    b.Navigation("Sessions");
-                });
-#pragma warning restore 612, 618
-        }
-    }
-}
+//            modelBuilder.Entity("GymManagementSystem.Entities.Enums.Plan", b =>
+//                {
+//                    b.Navigation("PlanSubscription");
+//                });
+
+//            modelBuilder.Entity("GymManagementSystem.Entities.Enums.Trainer", b =>
+//                {
+//                    b.Navigation("Sessions");
+//                });
+//#pragma warning restore 612, 618
+//        }
+//    }
+//}
+#endregion

@@ -1,10 +1,13 @@
-﻿
-namespace GymManagementSystem.Entities.Enums
-{
-    public enum Gender
-    {
-        Male = 1,
-        Female
-    }
-}
+﻿#region Entities
 
+
+//namespace GymManagementSystem.Entities.Enums
+//{
+//    public enum Gender
+//    {
+//        Male = 1,
+//        Female
+//    }
+//}
+
+#endregion
