@@ -1,6 +1,7 @@
 ﻿using GymManagementSystem.Entities.Enums;
 using Microsoft.EntityFrameworkCore;
 using System.Reflection;
+
 namespace GymManagementSystem
 {
     public class GymDbContextext : DbContext
