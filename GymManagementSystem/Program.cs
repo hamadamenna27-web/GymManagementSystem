@@ -3,6 +3,10 @@
 
 
 
+//using GymManagementSystem.Repositories.Classes;
+//using GymManagementSystem.Repositories.Interfaces;
+//using Microsoft.EntityFrameworkCore;
+
 //namespace GymManagementSystem
 //{
 //    public class Program
@@ -13,6 +17,19 @@
 
 //            // Add services to the container.
 //            builder.Services.AddControllersWithViews();
+//            builder.Services.AddScoped<IPlanRepositroy, PlanRepository>();
+//            //builder.Services.AddScoped<IPlanRepositroy, PlanRepository>();
+//            builder.Services.AddDbContext<GymDbContextet>(options =>
+//            {
+//                options.UseSqlServer(builder.Configuration.GetSection("ConnectionStrings")["DefaultConnection"]);
+
+//            });
+//            //Singleton cant depned no scoped
+//            //singleton=>singleton
+//            //singleton=> not allowed=>scoped
+//            //scoped =>allowed=>singleton 
+//            //transient
+
 
 //            var app = builder.Build();
 
