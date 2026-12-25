@@ -1,69 +1,87 @@
-﻿using GymManagementSystem.Repositories.Classes;
+﻿using AspNetCoreGeneratedDocument;
+using GymManagementSystem.Entities.Enums;
+using GymManagementSystem.Repositories.Classes;
 using GymManagementSystem.Repositories.Interfaces;
+using GymManagementSystem.Services.Interfaces;
+using GymManagementSystem.ViweModels.Member;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Identity.Client;
+
 #region PlansController
 
 //namespace GymManagementSystem.Controllers
 //{
 //    public class PlansController : Controller
 //    {
-//        //viewbag view data
+//        private readonly IPlanService _planService;
 
-//        //=send extra data between controller and view
-
-//        // both use same strong
-//        //both are available in curren http request++/++
-
-
-//        //view =>layout
-
-//        //view =>partial view
-//        //view data =>object casting 
-//        //view bad gynamic=>no exlict casting
-
-//        //tempdata
-//        //=>send extra data between different ttp request
-//        //survive agai radirrct
-
-//        //tempdata[Key]="valu"
-//        private readonly IPlanRepositroy _PlanRepository;
-//        private readonly IMemberShipRepoistory _memberShipRepoistory;
-
-//        public PlansController(IPlanRepositroy PlanRepository, IMemberShipRepoistory memberShipRepoistory)
+//        public PlansController(IPlanService planService )
 //        {
-//            _PlanRepository = PlanRepository;
-//            _memberShipRepoistory = memberShipRepoistory;
-
+//            _planService = planService;
 //        }
-
 
 //        public async Task<IActionResult> Index(CancellationToken ct)
 //        {
-//            var Plans = await _PlanRepository.GetAllAsync(ct);
-//            return View(Plans);
+//            var PlanViweModels = _planService.GetAllPlanAsync(ct);
+
+//            return View(PlanViweModels);
 //        }
+
 //        [HttpGet]
-//        public async Task<IActionResult> Edit(int id, CancellationToken cancellationToken)
+//        public async Task<IActionResult> Edit(
+//            int id,
+//            CancellationToken cancellationToken)
 //        {
-//            var plan = await _PlanRepository.GetByIdAsync(id, cancellationToken);
-//            if(plan is null || !plan.IsActive)
+//            var PlanViweModels =  await _planService.GetPlanToUpdate(id, cancellationToken);
+
+//            if (PlanViweModels is null)
 //            {
 //                TempData["ErrorMessag"] = "this plan cant be edit";
-
-//              return RedirectToAction(nameof(Index));
-//            }
-//            var hasCurrentMembershipAsync = await _memberShipRepoistory.AnyAsync(m=>m.PlanId==id&&m.EndDate>DateTime.Now, cancellationToken);
-//            if (hasCurrentMembershipAsync)
-//            {
-//                TempData["ErrorMessag"] = "this plan cant be edit";
-
 //                return RedirectToAction(nameof(Index));
-
 //            }
-//            return View(plan);
+
+           
+//            return View(PlanViweModels);
 //        }
 
+//        [HttpPost]
+//        public async Task<IActionResult> Edit([FromRoute] int id, UpdatePlanViweModel updatedplan, CancellationToken cancellationToken)
+
+//        {
+//            if (!ModelState.IsValid)
+//                return View(updatedplan);
+
+//            var res = await _planService.UpdatePlanAsync(id, updatedplan, cancellationToken);
+
+
+//            if (res)
+//            {
+//                TempData["SuccessMessage"] = "plan Updated";
+//                return RedirectToAction(nameof(Index));
+//            }
+//            else
+//            {
+//                ModelState.AddModelError(string.Empty, "plan failed to update");
+//                return View(updatedplan);
+//            }
+
+
+//        }
+//        public async Task<IActionResult>ToogleStatus(int id , CancellationToken cancellationToken)
+//        {
+//            var res = await  _planService.ToggleActivationAsync(id, cancellationToken);
+//            if(res)
+//            {
+
+//                TempData["SuccessMessage"]="plan update ";
+//            }else
+//            {
+//                TempData["ErrorMessage"] = "Felied to  update ";
+
+//            }
+//            return RedirectToAction(nameof(Index));
+//        }
 
 //    }
 //}
