@@ -1,11 +1,10 @@
 
+using GymManagementSystem.Repositories.Classes;
+using GymManagementSystem.Repositories.Interfaces;
+using GymManagementSystem.Services.Implementation;
+using GymManagementSystem.Services.Interfaces;
+using Microsoft.EntityFrameworkCore;
 #region Program
-
-
-
-//using GymManagementSystem.Repositories.Classes;
-//using GymManagementSystem.Repositories.Interfaces;
-//using Microsoft.EntityFrameworkCore;
 
 //namespace GymManagementSystem
 //{
@@ -14,15 +13,17 @@
 //        public static void Main(string[] args)
 //        {
 //            var builder = WebApplication.CreateBuilder(args);
-
+           
 //            // Add services to the container.
 //            builder.Services.AddControllersWithViews();
 //            builder.Services.AddScoped<IPlanRepositroy, PlanRepository>();
-//            //builder.Services.AddScoped<IPlanRepositroy, PlanRepository>();
+//            builder.Services.AddScoped<IMemberShipRepoistory, MemberShipRepository>();
+//            builder.Services.AddScoped<IMemberRepository, MemberRepo>();
+//            builder.Services.AddScoped<IMemberService, MemberService>();
 //            builder.Services.AddDbContext<GymDbContextet>(options =>
 //            {
-//                options.UseSqlServer(builder.Configuration.GetSection("ConnectionStrings")["DefaultConnection"]);
-
+//                options.UseSqlServer(
+//                    builder.Configuration.GetConnectionString("DefaultConnection"));
 //            });
 //            //Singleton cant depned no scoped
 //            //singleton=>singleton
