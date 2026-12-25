@@ -9,6 +9,9 @@ using GymManagementSystem.Entities.Enums;
 //        Task<IEnumerable<Plan>> GetAllAsync(CancellationToken ct = default);
 //        Task<Plan?> GetByIdAsync(int id, CancellationToken ct = default);
 //        Task GetPlanbyIdAsync(int id, CancellationToken cancellationToken);
+
+//        Task<int>UpdateAsync(CancellationToken ct = default);
+
 //    }
 //}
 #endregion
