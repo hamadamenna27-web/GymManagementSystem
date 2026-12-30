@@ -13,13 +13,19 @@ using Microsoft.EntityFrameworkCore;
 //        public static void Main(string[] args)
 //        {
 //            var builder = WebApplication.CreateBuilder(args);
-           
+
 //            // Add services to the container.
 //            builder.Services.AddControllersWithViews();
-//            builder.Services.AddScoped<IPlanRepositroy, PlanRepository>();
+//            //builder.Services.AddScoped<IPlanRepositroy, PlanRepository>();
 //            builder.Services.AddScoped<IMemberShipRepoistory, MemberShipRepository>();
 //            builder.Services.AddScoped<IMemberRepository, MemberRepo>();
 //            builder.Services.AddScoped<IMemberService, MemberService>();
+//            builder.Services.AddScoped<ITrainerRepository, TrainerRepo>();
+//            builder.Services.AddScoped<ITrainerService, TrainerService>();
+//            builder.Services.AddAutoMapper(mapper =>
+//            {
+//                mapper.AddProfile(new MappingProfiler());
+//            });
 //            builder.Services.AddDbContext<GymDbContextet>(options =>
 //            {
 //                options.UseSqlServer(
