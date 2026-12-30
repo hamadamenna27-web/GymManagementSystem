@@ -1,11 +1,16 @@
-﻿namespace GymManagementSystem.Entities.Enums
-{
-    public class Member:GymUser
-    {
+﻿#region Entities
 
-        public string ? photo { get; set; }
+//namespace GymManagementSystem.Entities.Enums
+//{
+//    public class Member:GymUser
+//    {
 
-        public ICollection<MemberShip> MemberShipSubscriptions { get; set; } = default!;
+//        public string ? photo { get; set; }
 
-    }
-}
+//        public ICollection<MemberShip> MemberShipSubscriptions { get; set; } = default!;
+
+//    }
+//}
+
+
+#endregion

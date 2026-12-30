@@ -1,17 +1,22 @@
-﻿namespace GymManagementSystem.Entities.Enums
-{
-    public class Plan:BaseEntity
-    {
-        public string Name { get; set; } = default!;
-        public string Description { get; set; } = default!;
-
-        public int DurationDays { get; set; } 
-
-        public decimal  price { get; set; }
-
-        public bool  IsActive { get; set; }
+﻿#region Entities
 
 
-        public ICollection<MemberShip> PlanSubscription { get; set; } = default!;
-    }
-}
+
+//namespace GymManagementSystem.Entities.Enums
+//{
+//    public class Plan:BaseEntity
+//    {
+//        public string Name { get; set; } = default!;
+//        public string Description { get; set; } = default!;
+
+//        public int DurationDays { get; set; } 
+
+//        public decimal  price { get; set; }
+
+//        public bool  IsActive { get; set; }
+
+
+//        public ICollection<MemberShip> PlanSubscription { get; set; } = default!;
+//    }
+//}
+#endregion
