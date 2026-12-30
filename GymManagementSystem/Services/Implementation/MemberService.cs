@@ -1,75 +1,100 @@
 ﻿
+using AutoMapper;
+using GymManagementSystem.Entities.Enums;
 using GymManagementSystem.Services.Interfaces;
 using GymManagementSystem.ViweModels.Member;
+using System.Collections;
 #region MemberService
 
-//namespace GymManagementSystem.Services.Implementation
-//{
-//    public class MemberService : IMemberService
-//    {
-//        private readonly IMemberRepository _memberRepository;
+namespace GymManagementSystem.Services.Implementation
+{
+    public class MemberService : IMemberService
+    {
+        private readonly IMemberRepository _memberRepository;
+        private readonly IMapper _mapper;
 
-//        public MemberService(IMemberRepository memberRepository)
-//        {
-//            _memberRepository = memberRepository;
-//        }
+        public MemberService(IMemberRepository memberRepository, IMapper mapper)
+        {
+            _memberRepository = memberRepository;
+            _mapper = mapper;
+        }
 
-//        public async Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(CancellationToken ct)
-//        {
-//            var members = await _memberRepository.GetAllAsync(ct);
+        public async Task<bool> CreateMemberAsync(CreatMemberViewModel model, CancellationToken ct)
+        {
+            if (await _memberRepository.AnyAsync(M => M.Email == model.Email))
+            {
+                return false;
+            }
 
-//            return members.Select(m => new MemberViewModel()
-//            {
-//                Id = m.Id,
-//                Email = m.Email,
-//                Name = m.Name,
-//                phone = m.phone,
-//                Gender = m.Gender.ToString()
-//            });
-//        }
+            if (await _memberRepository.AnyAsync(M => M.Phone == model.Phone))
+            {
+                return false;
+            }
+            var member = _mapper.Map<Member>(model);
+           var res= await _memberRepository.AddAsync(member , ct);
+            return res > 0;
+        }
 
-//        public async Task<MemberDetailsViewModels?> GetMemberDetail(
-//            int id,
-//            CancellationToken cancellationToken)
-//        {
-//            var member = await _memberRepository
-//                .GetMemberWithCurrentOrUpcomingMembership(
-//                    id,
-//                    DateTime.Now,
-//                    cancellationToken);
+        public async Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(CancellationToken ct)
+        {
+            var members = await _memberRepository.GetAllAsync(ct);
 
-//            if (member is null)
-//            {
-//                return null;
-//            }
+            return _mapper.Map<IEnumerable<Member>, IEnumerable<MemberViewModel>>((IEnumerable<Member>)members);
+        }
 
-//            var subscription = member.MemberShipSubscriptions
-//                .FirstOrDefault();
+        public async Task<MemberDetailsViewModels?> GetMemberDetail(
+            int id,
+            CancellationToken cancellationToken)
+        {
+            var member = await _memberRepository
+                .GetMemberWithCurrentOrUpcomingMembership(
+                    id,
+                    DateTime.Now,
+                    cancellationToken);
 
-//            return new MemberDetailsViewModels
-//            {
-//                Id = member.Id,
-//                Name = member.Name,
-//                Email = member.Email,
-//                Phone = member.Phone,
-//                Gender = member.Gender.ToString(),
-//                Dob = member.DateOfBirth.ToString(),
+            if (member is null)
+            {
+                return null;
+            }
+            var vieModel = _mapper.Map<MemberDetailsViewModels>(member);
+            var subscription = member.MemberShipSubscriptions.FirstOrDefault();
+          
+             if(subscription is not null)
+            {
+                vieModel.MembershipStatus = subscription.StartDate <= DateTime.Now ? "Active" : "UpComing";
+            }
 
-//                Address = $"{member.Address.BuildingNumber} - {member.Address} - {member.Address.City}",
+            return vieModel;
+        }
 
-//                PlanName = subscription?.Plan?.Name,
+        public Task<MemberDetailsViewModels> GetMemberDetall(int id, CancellationToken cancellationToken = default)
+        {
+            throw new NotImplementedException();
+        }
 
-//                MembershipStartDate = subscription?.StartDate.ToShortDateString(),
+        public async Task<UpdateMemberViewModel?> GetMemberToUpdate(int memberId, CancellationToken cancellationToken = default)
+        {
+            var member = await _memberRepository.FirstOrDefaultAsync
+                (m => m.Id == memberId, cancellationToken: cancellationToken);
+            return member is null ? null : _mapper.Map<UpdateMemberViewModel>(member);
+        }
 
-//                MembershipEndDate = subscription?.EndDate.ToShortDateString(),
+        public async Task<bool> UpdateMemberAsync(int id, UpdateMemberViewModel model, CancellationToken ct)
+        {
+            var member = await _memberRepository.FirstOrDefaultAsync(m => m.Id == id, cancellationToken:ct);
+            if (member is null) return false;
+            if (await _memberRepository.AnyAsync(M => M.Email == model.Email&&M.Id!=id,ct))
+            {
+                return false;
+            }
 
-//                MembershipStatus = subscription is null
-//                    ? null
-//                    : subscription.StartDate <= DateTime.Now
-//                        ? "Active"
-//                        : "UpComing"
-//            };
-//        }
-//    }
-//}
+            if (await _memberRepository.AnyAsync(M => M.Phone == model.Phone && M.Id != id, ct))
+            {
+                return false;
+            }
+               _mapper.Map<UpdateMemberViewModel ,Member>(model,member);
+            return await _memberRepository.UpdateAsync(ct)>0;
+        }
+    }
+}
 #endregion
